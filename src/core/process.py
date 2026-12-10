@@ -2,14 +2,8 @@
 class Process:
     """Represents an individual process in CPU scheduling."""
 
-    def __init__(
-        self,
-        pid: int,
-        burst_time: int,
-        arrival_time: int = 0,
-        priority: int = 0
-    ):
-        if not isinstance(pid, int) or isinstance(pid, bool):
+    def __init__(self,pid: int,burst_time: int,arrival_time: int = 0,priority: int = 0):
+        if not isinstance(pid, int) or isinstance(pid, bool):#isinstance(x, int): Checks if x is an integer.
             raise TypeError("PID must be an integer.")
         if pid < 1:
             raise ValueError("PID must be positive.")
@@ -38,7 +32,6 @@ class Process:
         self.start_time: int | None = None
         self.completion_time: int | None = None
 
-    @property
     def is_completed(self) -> bool:
         return self.remaining_time == 0
 

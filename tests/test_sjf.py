@@ -119,7 +119,7 @@ def test_sjf_empty_workload():
     timeline = scheduler.schedule([])
 
     assert len(timeline) == 0
-    assert timeline.total_time == 0
+    assert timeline.total_time() == 0
 
 
 def test_sjf_rejects_already_executed_processes():

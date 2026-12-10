@@ -30,12 +30,10 @@ class ExecutionSegment:
         if self.end_time <= self.start_time:
             raise ValueError("End time must be greater than start time.")
 
-    @property
     def duration(self) -> int:
         """Return the duration of this execution segment."""
         return self.end_time - self.start_time
 
-    @property
     def is_idle(self) -> bool:
         """Check whether the CPU was idle during this segment."""
         return self.pid is None
@@ -77,7 +75,6 @@ class Timeline:
         """Remove all recorded execution segments."""
         self._segments.clear()
 
-    @property
     def total_time(self) -> int:
         """Return the total elapsed time covered by the timeline."""
         if not self._segments:
@@ -85,22 +82,20 @@ class Timeline:
 
         return self._segments[-1].end_time
 
-    @property
     def total_busy_time(self) -> int:
         """Return the total time for which the CPU was executing processes."""
         return sum(
-            segment.duration
+            segment.duration()
             for segment in self._segments
-            if not segment.is_idle
+            if not segment.is_idle()
         )
 
-    @property
     def total_idle_time(self) -> int:
         """Return the total time for which the CPU was idle."""
         return sum(
-            segment.duration
+            segment.duration()
             for segment in self._segments
-            if segment.is_idle
+            if segment.is_idle()
         )
 
     def __len__(self) -> int:
