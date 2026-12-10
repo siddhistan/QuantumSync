@@ -1,42 +1,42 @@
 
-from dataclasses import dataclass, field
-
-
-@dataclass
 class Process:
     """Represents an individual process in CPU scheduling."""
 
-    # Input attributes
-    pid: int
-    burst_time: int
-    arrival_time: int = 0
-    priority: int = 0
-
-    # Runtime attributes
-    remaining_time: int = field(init=False)
-    start_time: int | None = field(default=None, init=False)
-    completion_time: int | None = field(default=None, init=False)
-
-    def __post_init__(self):
-        if not isinstance(self.pid, int) or isinstance(self.pid, bool):
+    def __init__(
+        self,
+        pid: int,
+        burst_time: int,
+        arrival_time: int = 0,
+        priority: int = 0
+    ):
+        if not isinstance(pid, int) or isinstance(pid, bool):
             raise TypeError("PID must be an integer.")
-        if self.pid < 1:
+        if pid < 1:
             raise ValueError("PID must be positive.")
 
-        if not isinstance(self.burst_time, int) or isinstance(self.burst_time, bool):
+        if not isinstance(burst_time, int) or isinstance(burst_time, bool):
             raise TypeError("Burst time must be an integer.")
-        if self.burst_time <= 0:
+        if burst_time <= 0:
             raise ValueError("Burst time must be positive.")
 
-        if not isinstance(self.arrival_time, int) or isinstance(self.arrival_time, bool):
+        if not isinstance(arrival_time, int) or isinstance(arrival_time, bool):
             raise TypeError("Arrival time must be an integer.")
-        if self.arrival_time < 0:
+        if arrival_time < 0:
             raise ValueError("Arrival time cannot be negative.")
 
-        if not isinstance(self.priority, int) or isinstance(self.priority, bool):
+        if not isinstance(priority, int) or isinstance(priority, bool):
             raise TypeError("Priority must be an integer.")
 
-        self.remaining_time = self.burst_time
+        # Input attributes
+        self.pid = pid
+        self.burst_time = burst_time
+        self.arrival_time = arrival_time
+        self.priority = priority
+
+        # Runtime attributes
+        self.remaining_time = burst_time
+        self.start_time: int | None = None
+        self.completion_time: int | None = None
 
     @property
     def is_completed(self) -> bool:
@@ -55,4 +55,10 @@ class Process:
             burst_time=self.burst_time,
             arrival_time=self.arrival_time,
             priority=self.priority
+        )
+
+    def __repr__(self) -> str:
+        return (
+            f"Process(pid={self.pid}, burst_time={self.burst_time}, "
+            f"arrival_time={self.arrival_time}, priority={self.priority})"
         )
