@@ -1,19 +1,30 @@
+"""
+timeline.py — CPU Execution Logbook (Gantt Chart Data)
+
+What this file does:
+- Records what the CPU is doing at every moment while a scheduling algorithm runs.
+- Every time a process runs (or the CPU sits idle), it is saved as an `ExecutionSegment`.
+- `Timeline` collects all segments in order, prevents overlapping times, and computes
+  summary totals (`total_time`, `total_busy_time`, `total_idle_time`) for metrics & charts.
+"""
 
 from dataclasses import dataclass
 
 
-# frozen=True makes each segment read-only (immutable) after creation.
-# Example: seg = ExecutionSegment(pid=1, start_time=0, end_time=5) -> seg.end_time = 10 raises an error.
-@dataclass(frozen=True)
+# =============================================================================
+# SECTION 1: ExecutionSegment — Represents ONE block/bar on the Gantt chart
+# Example: ExecutionSegment(pid=1, start_time=0, end_time=5) -> P1 ran from 0 to 5
+#          ExecutionSegment(pid=None, start_time=5, end_time=7) -> CPU was idle 5 to 7
+# =============================================================================
+@dataclass(frozen=True)  # frozen=True makes each segment read-only after creation
 class ExecutionSegment:
     """Represents one continuous CPU execution interval."""
 
-    # `pid` is the process ID, or None when the CPU is idle.
-    pid: int | None
+    pid: int | None  # Process ID, or None when the CPU is idle
     start_time: int
     end_time: int
 
-    # __post_init__ runs automatically after @dataclass creates the object, to validate values.
+    # Runs automatically after creation to reject invalid inputs (negative times, bad PID, etc.)
     def __post_init__(self):
         if self.pid is not None:
             if not isinstance(self.pid, int) or isinstance(self.pid, bool):
@@ -34,26 +45,31 @@ class ExecutionSegment:
         if self.end_time <= self.start_time:
             raise ValueError("End time must be greater than start time.")
 
-    # @property lets you read `seg.duration` like a variable instead of calling `seg.duration()`.
+    # How long this single block lasted (e.g., 5 - 0 = 5)
     @property
     def duration(self) -> int:
         """Return the duration of this execution segment."""
         return self.end_time - self.start_time
 
-    # Example: ExecutionSegment(pid=None, start_time=3, end_time=7).is_idle -> True
+    # True if CPU was idle during this block (pid is None), False if a process was running
     @property
     def is_idle(self) -> bool:
         """Check whether the CPU was idle during this segment."""
         return self.pid is None
 
 
+# =============================================================================
+# SECTION 2: Timeline — Stores the full chronological list of segments
+# =============================================================================
 class Timeline:
     """Stores the chronological execution history of the CPU."""
 
+    # --- Setup: start with an empty list of segments ---
     def __init__(self):
-        # Leading underscore `_segments` signals this list is internal; use add_segment/get_segments.
+        # Leading underscore `_segments` means internal list; access via methods below
         self._segments: list[ExecutionSegment] = []
 
+    # --- Recording: add a new CPU run or idle block, ensuring time never overlaps ---
     def add_segment(
         self,
         pid: int | None,
@@ -68,7 +84,7 @@ class Timeline:
             end_time=end_time
         )
 
-        # Prevent overlapping or out-of-order segments (self._segments[-1] is the last segment).
+        # Check against the last recorded segment (self._segments[-1]) so segments don't overlap
         if self._segments:
             previous_segment = self._segments[-1]
 
@@ -77,15 +93,17 @@ class Timeline:
 
         self._segments.append(segment)
 
+    # --- Reading & Resetting: safely inspect or clear recorded segments ---
     def get_segments(self) -> list[ExecutionSegment]:
         """Return a copy of all recorded execution segments."""
-        # .copy() prevents external callers from accidentally mutating self._segments.
+        # .copy() prevents outside code from accidentally modifying self._segments
         return self._segments.copy()
 
     def clear(self) -> None:
         """Remove all recorded execution segments."""
         self._segments.clear()
 
+    # --- Summary Stats: total elapsed time, busy time, and idle time ---
     @property
     def total_time(self) -> int:
         """Return the total elapsed time covered by the timeline."""
@@ -97,7 +115,7 @@ class Timeline:
     @property
     def total_busy_time(self) -> int:
         """Return the total time for which the CPU was executing processes."""
-        # Generator expression: sums duration only for non-idle segments.
+        # Sums durations of all segments where a process was running (not idle)
         return sum(
             segment.duration
             for segment in self._segments
@@ -107,17 +125,17 @@ class Timeline:
     @property
     def total_idle_time(self) -> int:
         """Return the total time for which the CPU was idle."""
+        # Sums durations of all idle segments (pid is None)
         return sum(
             segment.duration
             for segment in self._segments
             if segment.is_idle
         )
 
-    # __len__ allows calling len(timeline) directly to get the segment count.
+    # --- Python Built-in Helpers: support len(timeline) and print(timeline) ---
     def __len__(self) -> int:
         """Return the number of recorded execution segments."""
         return len(self._segments)
 
-    # __repr__ controls what print(timeline) displays (e.g., "Timeline(segments=3)").
     def __repr__(self) -> str:
         return f"Timeline(segments={len(self._segments)})"
