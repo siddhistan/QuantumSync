@@ -108,7 +108,7 @@ def test_fcfs_empty_workload():
     timeline = scheduler.schedule([])
 
     assert len(timeline) == 0
-    assert timeline.total_time == 0
+    assert timeline.total_time() == 0
 
 
 def test_fcfs_rejects_already_executed_processes():

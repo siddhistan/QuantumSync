@@ -1,23 +1,27 @@
-
 from dataclasses import dataclass, field
 
 
+# @dataclass automatically generates __init__, __repr__, and __eq__ from the fields below.
+# Example: Process(pid=1, burst_time=5) sets arrival_time=0 and priority=0 by default.
 @dataclass
 class Process:
     """Represents an individual process in CPU scheduling."""
 
-    # Input attributes
+    # Input attributes (passed when creating a Process)
     pid: int
     burst_time: int
     arrival_time: int = 0
     priority: int = 0
 
-    # Runtime attributes
+    # Runtime attributes: field(init=False) means the caller does NOT pass these to Process(...).
+    # `int | None` means the value can be an integer or None.
     remaining_time: int = field(init=False)
     start_time: int | None = field(default=None, init=False)
     completion_time: int | None = field(default=None, init=False)
 
+    # __post_init__ runs automatically right after the @dataclass-generated __init__.
     def __post_init__(self):
+        # Check `isinstance(..., bool)` too because in Python, bool is a subclass of int (True == 1).
         if not isinstance(self.pid, int) or isinstance(self.pid, bool):
             raise TypeError("PID must be an integer.")
         if self.pid < 1:
@@ -38,6 +42,8 @@ class Process:
 
         self.remaining_time = self.burst_time
 
+    # @property lets you access a method like a normal attribute (without parentheses).
+    # Example: `if process.is_completed:` instead of `if process.is_completed():`
     @property
     def is_completed(self) -> bool:
         return self.remaining_time == 0
