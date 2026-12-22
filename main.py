@@ -10,6 +10,7 @@ from pathlib import Path
 
 from src.algorithms.research.aadrr import AADRRScheduler
 from src.algorithms.research.mpp import MPPScheduler
+from src.algorithms.research.qsas import QSASScheduler
 from src.algorithms.traditional.fcfs import FCFSScheduler
 from src.algorithms.traditional.preemptive_priority import PreemptivePriorityScheduler
 from src.algorithms.traditional.priority import PriorityScheduler
@@ -38,6 +39,7 @@ def build_schedulers():
         RoundRobinScheduler(time_quantum=4),
         MPPScheduler(),
         AADRRScheduler(),
+        QSASScheduler(),
     ]
 
 

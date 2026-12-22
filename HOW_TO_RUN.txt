@@ -14,9 +14,9 @@ pip install -r requirements.txt
 
 3. RUN THE FULL BENCHMARK SUITE
 -------------------------------
-This runs all 8 schedulers (FCFS, SJF, SRTF, Priority-NP, Priority-P,
-RR (q=4), MPP, AADRR) across 7 workload profiles, 4 sizes
-(N = 25, 100, 250, 500), and 10 random seeds (2,240 runs total):
+This runs all 9 schedulers (FCFS, SJF, SRTF, Priority-NP, Priority-P,
+RR (q=4), MPP, AADRR, QSAS) across 7 workload profiles, 4 sizes
+(N = 25, 100, 250, 500), and 10 random seeds (2,520 runs total):
 
 python main.py
 
@@ -38,11 +38,40 @@ Generated outputs:
 
 4. RUN AUTOMATED TESTS
 ----------------------
-pytest -v
+python -m pytest -v
+
+(Note: Use `python -m pytest` so the `src` package is importable.)
 
 (Run a single test file:)
-pytest tests\test_metrics.py -v
-pytest tests\test_benchmarking.py -v
+python -m pytest tests\test_metrics.py -v
+python -m pytest tests\test_qsas.py -v
+python -m pytest tests\test_benchmarking.py -v
+
+
+4B. RESEARCH EXPERIMENTS (AADRR SWEEP + QSAS VALIDATION)
+--------------------------------------------------------
+python research_experiments.py
+
+Outputs saved under results\research\:
+  aadrr_weight_sweep.csv                        - AADRR (A, B) sweep vs SJF
+  aadrr_heatmap_preemptions_dynamic_arrival.png - Preemptions/proc heatmap
+  aadrr_heatmap_awt_ratio_dynamic_arrival.png   - AWT/SJF ratio heatmap
+  aadrr_heatmap_preemptions_starvation_prone.png
+  aadrr_heatmap_awt_ratio_starvation_prone.png
+  qsas_comparison_raw.csv                       - 30-seed raw runs (N=100, 500)
+  qsas_comparison_summary.csv                   - Mean, std, and 95% CI table
+  qsas_significance.csv                         - Paired Wilcoxon p-values
+  qsas_probe_sensitivity.csv                    - probe_quantum in {1, 2, 4, 8}
+  pareto_art_vs_cs_dynamic_arrival.png          - ART vs CS Pareto plot (log y)
+  pareto_art_vs_cs_heavy_tailed.png             - ART vs CS Pareto plot (log y)
+  pareto_awt_vs_art_dynamic_arrival.png         - AWT vs ART Pareto plot
+  summary.txt                                   - Consolidated text report
+
+How to read qsas_significance.csv:
+  Each row compares QSAS against one baseline (MPP, RR (q=4), or SJF) on one
+  (profile, n, metric) using a paired Wilcoxon signed-rank test across 30 seeds.
+  - p_value < 0.05 and qsas_better = True  -> statistically significant QSAS win
+  - p_value = NaN                          -> all 30 paired differences were zero
 
 
 5. ANALYZE RESULTS FROM THE TERMINAL

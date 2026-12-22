@@ -1,0 +1,127 @@
+profile,n,baseline,metric,qsas_mean,baseline_mean,p_value,qsas_better
+simultaneous_zero,100,MPP,avg_waiting_time,593.9967,969.234,1.862645149230957e-09,True
+simultaneous_zero,100,MPP,avg_response_time,98.931,51.2253,1.9185250858625864e-06,False
+simultaneous_zero,100,MPP,context_switches,188.7667,1264.2333,1.733306644199106e-06,True
+simultaneous_zero,100,RR (q=4),avg_waiting_time,593.9967,979.816,1.862645149230957e-09,True
+simultaneous_zero,100,RR (q=4),avg_response_time,98.931,188.2243,1.7322162331441136e-06,True
+simultaneous_zero,100,RR (q=4),context_switches,188.7667,416.8667,1.7289484360195754e-06,True
+simultaneous_zero,100,SJF,avg_waiting_time,593.9967,504.4753,1.733306644199106e-06,False
+simultaneous_zero,100,SJF,avg_response_time,98.931,504.4753,1.862645149230957e-09,True
+simultaneous_zero,100,SJF,context_switches,188.7667,99.0,1.6198347191418661e-06,False
+simultaneous_zero,500,MPP,avg_waiting_time,3057.8037,5088.0438,1.862645149230957e-09,True
+simultaneous_zero,500,MPP,avg_response_time,498.9996,249.5,1.862645149230957e-09,False
+simultaneous_zero,500,MPP,context_switches,948.3333,7726.6,1.862645149230957e-09,True
+simultaneous_zero,500,RR (q=4),avg_waiting_time,3057.8037,5065.8789,1.862645149230957e-09,True
+simultaneous_zero,500,RR (q=4),avg_response_time,498.9996,947.8967,1.862645149230957e-09,True
+simultaneous_zero,500,RR (q=4),context_switches,948.3333,2127.7,1.7322162331441136e-06,True
+simultaneous_zero,500,SJF,avg_waiting_time,3057.8037,2607.7499,1.862645149230957e-09,False
+simultaneous_zero,500,SJF,avg_response_time,498.9996,2607.7499,1.862645149230957e-09,True
+simultaneous_zero,500,SJF,context_switches,948.3333,499.0,1.705141514598868e-06,False
+uniform,100,MPP,avg_waiting_time,527.6787,469.816,1.862645149230957e-09,False
+uniform,100,MPP,avg_response_time,74.7567,469.816,1.733306644199106e-06,True
+uniform,100,MPP,context_switches,199.0,99.0,4.320463057827488e-08,False
+uniform,100,RR (q=4),avg_waiting_time,527.6787,783.984,1.862645149230957e-09,True
+uniform,100,RR (q=4),avg_response_time,74.7567,195.3443,1.7322162331441136e-06,True
+uniform,100,RR (q=4),context_switches,199.0,277.7667,1.6657201609790696e-06,True
+uniform,100,SJF,avg_waiting_time,527.6787,429.1423,1.6944110497108878e-06,False
+uniform,100,SJF,avg_response_time,74.7567,429.1423,1.862645149230957e-09,True
+uniform,100,SJF,context_switches,199.0,99.0,4.320463057827488e-08,False
+uniform,500,MPP,avg_waiting_time,2668.0303,2366.9289,1.862645149230957e-09,False
+uniform,500,MPP,avg_response_time,374.2431,2366.9289,1.862645149230957e-09,True
+uniform,500,MPP,context_switches,998.9667,499.0,6.79884997479191e-08,False
+uniform,500,RR (q=4),avg_waiting_time,2668.0303,3956.2045,1.862645149230957e-09,True
+uniform,500,RR (q=4),avg_response_time,374.2431,989.6025,1.862645149230957e-09,True
+uniform,500,RR (q=4),context_switches,998.9667,1399.6333,1.7245993818153558e-06,True
+uniform,500,SJF,avg_waiting_time,2668.0303,2169.5286,1.606481644596728e-06,False
+uniform,500,SJF,avg_response_time,374.2431,2169.5286,1.862645149230957e-09,True
+uniform,500,SJF,context_switches,998.9667,499.0,6.79884997479191e-08,False
+variable,100,MPP,avg_waiting_time,896.3543,1555.0217,1.862645149230957e-09,True
+variable,100,MPP,avg_response_time,75.2527,93.705,0.008705463260412216,True
+variable,100,MPP,context_switches,192.1667,1314.8,1.7322162331441136e-06,True
+variable,100,RR (q=4),avg_waiting_time,896.3543,1600.1937,1.862645149230957e-09,True
+variable,100,RR (q=4),avg_response_time,75.2527,186.6797,1.862645149230957e-09,True
+variable,100,RR (q=4),context_switches,192.1667,668.6,1.7289484360195754e-06,True
+variable,100,SJF,avg_waiting_time,896.3543,807.9253,1.862645149230957e-09,False
+variable,100,SJF,avg_response_time,75.2527,807.9253,1.862645149230957e-09,True
+variable,100,SJF,context_switches,192.1667,99.0,1.6762987141123665e-06,False
+variable,500,MPP,avg_waiting_time,4578.1428,8203.6298,1.862645149230957e-09,True
+variable,500,MPP,avg_response_time,375.2339,295.7135,1.862645149230957e-09,False
+variable,500,MPP,context_switches,967.7667,12607.8667,1.862645149230957e-09,True
+variable,500,RR (q=4),avg_waiting_time,4578.1428,8196.0165,1.862645149230957e-09,True
+variable,500,RR (q=4),avg_response_time,375.2339,952.3834,1.862645149230957e-09,True
+variable,500,RR (q=4),context_switches,967.7667,3356.6667,1.862645149230957e-09,True
+variable,500,SJF,avg_waiting_time,4578.1428,4120.0159,1.862645149230957e-09,False
+variable,500,SJF,avg_response_time,375.2339,4120.0159,1.862645149230957e-09,True
+variable,500,SJF,context_switches,967.7667,499.0,1.7062176754796548e-06,False
+dynamic_arrival,100,MPP,avg_waiting_time,488.6473,787.9647,1.862645149230957e-09,True
+dynamic_arrival,100,MPP,avg_response_time,75.0167,63.658,2.7623027563095093e-06,False
+dynamic_arrival,100,MPP,context_switches,185.4667,1119.3,1.733306644199106e-06,True
+dynamic_arrival,100,RR (q=4),avg_waiting_time,488.6473,794.3407,1.862645149230957e-09,True
+dynamic_arrival,100,RR (q=4),avg_response_time,75.0167,177.7877,1.862645149230957e-09,True
+dynamic_arrival,100,RR (q=4),context_switches,185.4667,360.2,1.712686559944352e-06,True
+dynamic_arrival,100,SJF,avg_waiting_time,488.6473,405.483,1.862645149230957e-09,False
+dynamic_arrival,100,SJF,avg_response_time,75.0167,405.483,1.862645149230957e-09,True
+dynamic_arrival,100,SJF,context_switches,185.4667,99.0,1.6720605779929802e-06,False
+dynamic_arrival,500,MPP,avg_waiting_time,2494.9724,4096.5749,1.862645149230957e-09,True
+dynamic_arrival,500,MPP,avg_response_time,374.3497,284.0782,1.862645149230957e-09,False
+dynamic_arrival,500,MPP,context_switches,937.6,6427.9667,1.862645149230957e-09,True
+dynamic_arrival,500,RR (q=4),avg_waiting_time,2494.9724,4068.6361,1.862645149230957e-09,True
+dynamic_arrival,500,RR (q=4),avg_response_time,374.3497,909.4537,1.862645149230957e-09,True
+dynamic_arrival,500,RR (q=4),context_switches,937.6,1809.2,1.7322162331441136e-06,True
+dynamic_arrival,500,SJF,avg_waiting_time,2494.9724,2065.2013,1.862645149230957e-09,False
+dynamic_arrival,500,SJF,avg_response_time,374.3497,2065.2013,1.862645149230957e-09,True
+dynamic_arrival,500,SJF,context_switches,937.6,499.0,1.7213435893906393e-06,False
+heavy_tailed,100,MPP,avg_waiting_time,338.3933,494.4013,1.862645149230957e-09,True
+heavy_tailed,100,MPP,avg_response_time,73.727,62.307,0.003475155681371689,False
+heavy_tailed,100,MPP,context_switches,169.1667,578.2,1.7278603148724103e-06,True
+heavy_tailed,100,RR (q=4),avg_waiting_time,338.3933,520.066,1.862645149230957e-09,True
+heavy_tailed,100,RR (q=4),avg_response_time,73.727,154.6167,1.862645149230957e-09,True
+heavy_tailed,100,RR (q=4),context_switches,169.1667,478.0333,1.7311263949197286e-06,True
+heavy_tailed,100,SJF,avg_waiting_time,338.3933,277.848,1.30385160446167e-08,False
+heavy_tailed,100,SJF,avg_response_time,73.727,277.848,1.862645149230957e-09,True
+heavy_tailed,100,SJF,context_switches,169.1667,99.0,1.6890670049981201e-06,False
+heavy_tailed,500,MPP,avg_waiting_time,1712.3761,2538.7067,1.862645149230957e-09,True
+heavy_tailed,500,MPP,avg_response_time,374.8725,275.3961,1.862645149230957e-09,False
+heavy_tailed,500,MPP,context_switches,848.9667,3257.1,1.862645149230957e-09,True
+heavy_tailed,500,RR (q=4),avg_waiting_time,1712.3761,2638.8402,1.862645149230957e-09,True
+heavy_tailed,500,RR (q=4),avg_response_time,374.8725,786.3493,1.862645149230957e-09,True
+heavy_tailed,500,RR (q=4),context_switches,848.9667,2400.9667,1.733306644199106e-06,True
+heavy_tailed,500,SJF,avg_waiting_time,1712.3761,1368.5111,1.862645149230957e-09,False
+heavy_tailed,500,SJF,avg_response_time,374.8725,1368.5111,1.862645149230957e-09,True
+heavy_tailed,500,SJF,context_switches,848.9667,499.0,1.7235135468062213e-06,False
+starvation_prone,100,MPP,avg_waiting_time,491.675,791.1343,1.862645149230957e-09,True
+starvation_prone,100,MPP,avg_response_time,77.126,68.042,0.004338232800364494,False
+starvation_prone,100,MPP,context_switches,179.8333,888.9,1.7322162331441136e-06,True
+starvation_prone,100,RR (q=4),avg_waiting_time,491.675,815.4883,1.862645149230957e-09,True
+starvation_prone,100,RR (q=4),avg_response_time,77.126,170.9687,1.862645149230957e-09,True
+starvation_prone,100,RR (q=4),context_switches,179.8333,506.2,1.7322162331441136e-06,True
+starvation_prone,100,SJF,avg_waiting_time,491.675,416.3437,1.862645149230957e-09,False
+starvation_prone,100,SJF,avg_response_time,77.126,416.3437,1.862645149230957e-09,True
+starvation_prone,100,SJF,context_switches,179.8333,99.0,1.7105279932400777e-06,False
+starvation_prone,500,MPP,avg_waiting_time,2458.8197,4005.7208,1.862645149230957e-09,True
+starvation_prone,500,MPP,avg_response_time,375.4531,287.4835,1.862645149230957e-09,False
+starvation_prone,500,MPP,context_switches,901.4,4848.1667,1.862645149230957e-09,True
+starvation_prone,500,RR (q=4),avg_waiting_time,2458.8197,4097.0977,1.862645149230957e-09,True
+starvation_prone,500,RR (q=4),avg_response_time,375.4531,864.8065,1.862645149230957e-09,True
+starvation_prone,500,RR (q=4),context_switches,901.4,2530.4333,1.733306644199106e-06,True
+starvation_prone,500,SJF,avg_waiting_time,2458.8197,2065.4874,1.862645149230957e-09,False
+starvation_prone,500,SJF,avg_response_time,375.4531,2065.4874,1.862645149230957e-09,True
+starvation_prone,500,SJF,context_switches,901.4,499.0,1.690134686108154e-06,False
+mixed,100,MPP,avg_waiting_time,518.938,872.688,1.862645149230957e-09,True
+mixed,100,MPP,avg_response_time,51.8117,61.6653,1.8244609236717224e-05,True
+mixed,100,MPP,context_switches,181.2667,1166.5667,1.7322162331441136e-06,True
+mixed,100,RR (q=4),avg_waiting_time,518.938,901.0323,1.862645149230957e-09,True
+mixed,100,RR (q=4),avg_response_time,51.8117,166.8473,1.862645149230957e-09,True
+mixed,100,RR (q=4),context_switches,181.2667,509.9333,1.7300371292901245e-06,True
+mixed,100,SJF,avg_waiting_time,518.938,445.409,1.862645149230957e-09,False
+mixed,100,SJF,avg_response_time,51.8117,445.409,1.862645149230957e-09,True
+mixed,100,SJF,context_switches,181.2667,99.0,1.6879998873377655e-06,False
+mixed,500,MPP,avg_waiting_time,2693.0085,4638.1198,1.862645149230957e-09,True
+mixed,500,MPP,avg_response_time,252.2158,275.4001,1.30385160446167e-08,True
+mixed,500,MPP,context_switches,916.5,8055.0667,1.862645149230957e-09,True
+mixed,500,RR (q=4),avg_waiting_time,2693.0085,4682.7979,1.862645149230957e-09,True
+mixed,500,RR (q=4),avg_response_time,252.2158,863.9706,1.862645149230957e-09,True
+mixed,500,RR (q=4),context_switches,916.5,2585.2333,1.733306644199106e-06,True
+mixed,500,SJF,avg_waiting_time,2693.0085,2297.0069,1.862645149230957e-09,False
+mixed,500,SJF,avg_response_time,252.2158,2297.0069,1.862645149230957e-09,True
+mixed,500,SJF,context_switches,916.5,499.0,1.7094495621956692e-06,False

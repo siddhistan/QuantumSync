@@ -18,6 +18,7 @@ NUMERIC_COLUMNS = [
     "cpu_utilization",
     "throughput",
     "context_switches",
+    "preemptions",
     "waiting_time_variance",
     "turnaround_time_variance",
     "jains_fairness_index",

@@ -52,6 +52,7 @@ class ScheduleMetrics:
     turnaround_fairness_index: float # Jain's Fairness Index on turnaround times
     per_process: tuple[ProcessMetrics, ...]
     algorithm_runtime_ms: float = 0.0  # Wall-clock execution overhead of the scheduler
+    preemptions: int = 0               # Total preemptions: sum(runs_per_pid - 1)
 
     def to_dict(self) -> dict[str, float | int | str]:
         """Return a flat dictionary suitable for pandas DataFrames and CSV export."""
@@ -68,6 +69,7 @@ class ScheduleMetrics:
             "cpu_utilization": round(self.cpu_utilization, 4),
             "throughput": round(self.throughput, 6),
             "context_switches": self.context_switches,
+            "preemptions": self.preemptions,
             "waiting_time_variance": round(self.waiting_time_variance, 4),
             "turnaround_time_variance": round(self.turnaround_time_variance, 4),
             "jains_fairness_index": round(self.jains_fairness_index, 4),
@@ -120,6 +122,27 @@ def count_context_switches(timeline: Timeline) -> int:
     return switches
 
 
+def count_preemptions(timeline: Timeline) -> int:
+    """
+    Count preemptions from a Timeline.
+
+    Idle segments are skipped and consecutive non-idle segments with the same
+    PID are merged into a single run. Returns sum(runs_per_pid - 1).
+    """
+    runs: dict[int, int] = {}
+    previous_pid: int | None = None
+
+    for segment in timeline.get_segments():
+        if segment.is_idle:
+            continue
+        assert segment.pid is not None
+        if segment.pid != previous_pid:
+            runs[segment.pid] = runs.get(segment.pid, 0) + 1
+            previous_pid = segment.pid
+
+    return sum(count - 1 for count in runs.values())
+
+
 def calculate_metrics(
     processes: Sequence[Process],
     timeline: Timeline,
@@ -153,6 +176,7 @@ def calculate_metrics(
             turnaround_fairness_index=1.0,
             per_process=(),
             algorithm_runtime_ms=algorithm_runtime_ms,
+            preemptions=0,
         )
 
     per_process_list: list[ProcessMetrics] = []
@@ -209,6 +233,7 @@ def calculate_metrics(
     cpu_util = (total_busy / total_time) * 100.0 if total_time > 0 else 0.0
     throughput = n / total_time if total_time > 0 else 0.0
     cs = count_context_switches(timeline)
+    preemptions = count_preemptions(timeline)
 
     wt_var = statistics.pvariance(waiting_times) if n > 1 else 0.0
     tat_var = statistics.pvariance(turnaround_times) if n > 1 else 0.0
@@ -238,4 +263,5 @@ def calculate_metrics(
         turnaround_fairness_index=tat_jfi,
         per_process=tuple(per_process_list),
         algorithm_runtime_ms=algorithm_runtime_ms,
+        preemptions=preemptions,
     )

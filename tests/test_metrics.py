@@ -5,6 +5,7 @@ from src.algorithms.traditional.round_robin import RoundRobinScheduler
 from src.core.metrics import (
     calculate_metrics,
     count_context_switches,
+    count_preemptions,
     jains_fairness_index,
 )
 from src.core.process import Process
@@ -26,6 +27,19 @@ def test_count_context_switches_ignores_idle_and_same_pid():
     tl.add_segment(pid=2, start_time=8, end_time=12)  # Switch P1 -> P2
     tl.add_segment(pid=1, start_time=12, end_time=15)  # Switch P2 -> P1
     assert count_context_switches(tl) == 2
+
+
+def test_count_preemptions():
+    tl_preempted = Timeline()
+    tl_preempted.add_segment(pid=1, start_time=0, end_time=2)
+    tl_preempted.add_segment(pid=2, start_time=2, end_time=4)
+    tl_preempted.add_segment(pid=1, start_time=4, end_time=6)
+    assert count_preemptions(tl_preempted) == 1
+
+    tl_contiguous = Timeline()
+    tl_contiguous.add_segment(pid=1, start_time=0, end_time=2)
+    tl_contiguous.add_segment(pid=1, start_time=2, end_time=4)
+    assert count_preemptions(tl_contiguous) == 0
 
 
 def test_calculate_metrics_fcfs_known_values():

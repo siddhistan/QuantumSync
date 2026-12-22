@@ -2,6 +2,7 @@ import math
 
 from src.algorithms.research.aadrr import AADRRScheduler
 from src.algorithms.research.mpp import MPPScheduler
+from src.algorithms.research.qsas import QSASScheduler
 from src.algorithms.traditional.fcfs import FCFSScheduler
 from src.algorithms.traditional.preemptive_priority import PreemptivePriorityScheduler
 from src.algorithms.traditional.priority import PriorityScheduler
@@ -24,6 +25,7 @@ def test_all_schedulers_complete_all_workloads_and_preserve_burst_sum():
         RoundRobinScheduler(time_quantum=4),
         MPPScheduler(),
         AADRRScheduler(),
+        QSASScheduler(),
     ]
 
     for profile in SUPPORTED_PROFILES:
@@ -98,3 +100,14 @@ def test_benchmark_suite_dataframe_and_summary():
     summary = summarize_by_profile_and_size(df)
     assert len(summary) == len(schedulers) * 2 * 2
     assert "jains_fairness_index" in summary.columns
+
+
+def test_aadrr_never_preempts_when_rank_is_pure_burst():
+    # Lemma: when A > 0 and B = 0, AADRR selects the job with minimum remaining
+    # time, which is always <= round(median(remaining_time)) = DTQ, so it
+    # finishes in a single slice and triggers zero preemptions.
+    aadrr_pure_burst = AADRRScheduler(weight_burst=1, weight_priority=0)
+    for profile in SUPPORTED_PROFILES:
+        workload = generate_workload(n_processes=30, profile=profile, seed=3)
+        results = run_single_experiment([aadrr_pure_burst], workload, profile=profile, seed=3)
+        assert results[0].metrics.preemptions == 0
