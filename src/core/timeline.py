@@ -1,5 +1,6 @@
 """
 timeline.py — Records CPU execution history (used for Gantt charts and metrics).
+Timeline = The full list of those blocks + summary stats
 """
 
 from dataclasses import dataclass
@@ -8,7 +9,7 @@ from dataclasses import dataclass
 @dataclass(frozen=True)  # frozen=True: read-only once created
 class ExecutionSegment:
     """Represents one continuous CPU block (a process run or an idle gap)."""
-
+    # ExecutionSegment = One block on the Gantt chart
     pid: int | None  # Process ID, or None if CPU was idle
     start_time: int
     end_time: int
@@ -43,6 +44,7 @@ class ExecutionSegment:
 
 class Timeline:
     """Stores all ExecutionSegments in chronological order."""
+    # Timeline = The full list of those blocks + summary stats
 
     def __init__(self):
         # Internal list of segments (use add_segment / get_segments to access)
@@ -87,3 +89,5 @@ class Timeline:
     def __repr__(self) -> str:
         """Controls what print(timeline) displays."""
         return f"Timeline(segments={len(self._segments)})"
+    
+# Later, gantt_charts.py and metrics.py will read this Timeline to draw the Gantt chart and calculate CPU Utilization and Context Switches!

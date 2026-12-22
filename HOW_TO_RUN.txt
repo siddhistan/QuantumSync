@@ -1,0 +1,113 @@
+====================================================================
+QuantumSync — How to Run the Project and Analyze Results (Windows)
+====================================================================
+
+1. OPEN PROJECT FOLDER
+----------------------
+cd "C:\Users\NISHANT\Desktop\Major Project\QuantumSync"
+
+
+2. INSTALL DEPENDENCIES (One-Time Setup)
+----------------------------------------
+pip install -r requirements.txt
+
+
+3. RUN THE FULL BENCHMARK SUITE
+-------------------------------
+This runs all 8 schedulers (FCFS, SJF, SRTF, Priority-NP, Priority-P,
+RR (q=4), MPP, AADRR) across 7 workload profiles, 4 sizes
+(N = 25, 100, 250, 500), and 10 random seeds (2,240 runs total):
+
+python main.py
+
+Generated outputs:
+  CSV tables : results\experiments\raw_results.csv
+               results\experiments\summary_by_profile_size.csv
+               results\experiments\summary_by_profile.csv
+
+  Charts     : results\reports\awt_by_profile_n100.png
+               results\reports\max_wt_starvation_n100.png
+               results\reports\fairness_by_profile_n100.png
+               results\reports\context_switches_by_profile_n100.png
+               results\reports\runtime_scaling_dynamic_arrival.png
+               results\reports\awt_scaling_dynamic_arrival.png
+               results\reports\gantt_sample_rr_q4.png
+               results\reports\gantt_sample_mpp.png
+               results\reports\gantt_sample_aadrr.png
+
+
+4. RUN AUTOMATED TESTS
+----------------------
+pytest -v
+
+(Run a single test file:)
+pytest tests\test_metrics.py -v
+pytest tests\test_benchmarking.py -v
+
+
+5. ANALYZE RESULTS FROM THE TERMINAL
+------------------------------------
+A) View N = 100 summary table (sorted by profile and avg waiting time):
+python -c "import pandas as pd; df = pd.read_csv('results/experiments/summary_by_profile_size.csv'); print(df[df['n_processes']==100][['profile','scheduler','avg_waiting_time','max_waiting_time','avg_response_time','context_switches','jains_fairness_index','algorithm_runtime_ms']].to_string(index=False))"
+
+B) View overall average per profile across all process counts:
+python -c "import pandas as pd; df = pd.read_csv('results/experiments/summary_by_profile.csv'); print(df[['profile','scheduler','avg_waiting_time','avg_turnaround_time','avg_response_time','context_switches','jains_fairness_index']].to_string(index=False))"
+
+C) Compare scaling (N = 25, 100, 250, 500) on dynamic_arrival:
+python -c "import pandas as pd; df = pd.read_csv('results/experiments/summary_by_profile_size.csv'); sub = df[df['profile']=='dynamic_arrival'].sort_values(['n_processes','avg_waiting_time']); print(sub[['n_processes','scheduler','avg_waiting_time','avg_response_time','context_switches','jains_fairness_index','algorithm_runtime_ms']].to_string(index=False))"
+
+D) Rank schedulers per workload (1 = lowest Average Waiting Time):
+python -c "import pandas as pd; from src.benchmarking.result_analyzer import compute_rank_table; df = pd.read_csv('results/experiments/summary_by_profile_size.csv'); print(compute_rank_table(df, metric='avg_waiting_time', ascending=True).to_string())"
+
+E) Quick check: why AADRR behaves like SJF (compare AWT & context switches):
+python -c "import pandas as pd; df = pd.read_csv('results/experiments/summary_by_profile_size.csv'); sub = df[(df['n_processes']==100) & (df['scheduler'].isin(['SJF','AADRR','MPP','RR (q=4)']))]; print(sub[['profile','scheduler','avg_waiting_time','avg_response_time','context_switches','jains_fairness_index','algorithm_runtime_ms']].sort_values(['profile','scheduler']).to_string(index=False))"
+
+
+6. RUN A QUICK CUSTOM EXPERIMENT (Single Workload + Gantt Chart)
+----------------------------------------------------------------
+python -c "from src.algorithms.research.mpp import MPPScheduler; from src.algorithms.research.aadrr import AADRRScheduler; from src.algorithms.traditional.round_robin import RoundRobinScheduler; from src.benchmarking.workload_generator import generate_workload; from src.benchmarking.experiment_runner import run_single_experiment; from src.visualization.gantt_charts import plot_gantt_chart; wl = generate_workload(n_processes=10, profile='starvation_prone', seed=99); runs = run_single_experiment([RoundRobinScheduler(4), MPPScheduler(), AADRRScheduler()], wl, profile='starvation_prone', seed=99, keep_timelines=True); [print(r.metrics.to_dict()) for r in runs]; plot_gantt_chart(runs[1].timeline, title='MPP Custom Trace', output_path='results/reports/custom_mpp_gantt.png')"
+
+
+7. CHECK ALL AVAILABLE CSV COLUMNS
+----------------------------------
+  profile                   - Workload profile name
+  n_processes               - Number of processes (N)
+  scheduler                 - Algorithm name
+  avg_waiting_time          - Mean WT across processes (lower is better)
+  max_waiting_time          - Worst-case WT / starvation bound (lower is better)
+  avg_turnaround_time       - Mean TAT = CT - AT (lower is better)
+  avg_response_time         - Mean RT = first start - AT (lower is better)
+  cpu_utilization           - % time CPU stayed busy (higher is better)
+  throughput                - Completed processes per time unit (higher is better)
+  context_switches          - Distinct PID switches (lower = less overhead)
+  waiting_time_variance     - Spread of waiting times (lower = more predictable)
+  turnaround_time_variance  - Spread of turnaround times
+  jains_fairness_index      - Fairness of WT in (0, 1] (1.0 = perfectly fair)
+  turnaround_fairness_index - Fairness of TAT in (0, 1]
+  algorithm_runtime_ms      - Wall-clock scheduler execution time (ms)
+
+
+8. WORKLOAD PROFILES SUPPORTED (src\benchmarking\workload_generator.py)
+-----------------------------------------------------------------------
+  simultaneous_zero - All AT = 0, varied bursts (matches paper tables)
+  uniform           - Similar bursts (8-12), staggered arrivals
+  variable          - Wide burst spread (1-50), staggered arrivals
+  dynamic_arrival   - Bursts 1-25, random AT in [0, N/2]
+  heavy_tailed      - 80% short jobs (1-8), 20% heavy batch jobs (40-100)
+  starvation_prone  - Long high-priority jobs vs short low-priority jobs
+  mixed             - Combined staggered arrivals, bursts, and priorities
+
+
+9. GIT COMMANDS (Branch: nishant)
+---------------------------------
+git status
+git branch --show-current
+
+# Stage code, tests, docs, and results (skip __pycache__ and root report PDFs):
+git add .gitignore requirements.txt HOW_TO_RUN.txt main.py src tests results
+git commit -m "feat: implement metrics, traditional & research schedulers, benchmarking suite, and results"
+git push origin nishant
+
+# Note: To open charts quickly from PowerShell:
+start results\reports\awt_by_profile_n100.png
+start results\experiments\summary_by_profile_size.csv

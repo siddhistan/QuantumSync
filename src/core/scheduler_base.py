@@ -1,6 +1,17 @@
 
 from abc import ABC, abstractmethod
 from collections.abc import Sequence
+# ABC (Abstract Base Class): A special Python parent class used as a blueprint. You cannot create SchedulerBase("test") directly
+# you must create a child class (like FCFSScheduler) that inherits from it.
+
+  
+# @abstractmethod: Marks a method (_execute) as "required in every child class." 
+# If someone creates a new scheduler and forgets to write _execute, 
+# Python immediately refuses to let them instantiate it.
+
+  
+# Sequence: A general type hint for ordered collections you can loop over and check len() on—like a list [...] 
+# or a tuple (...) (unlike a set, which has no order).
 
 from src.core.process import Process
 from src.core.timeline import Timeline
@@ -24,7 +35,7 @@ class SchedulerBase(ABC):
         # Validate the input collection.
         if not isinstance(processes, Sequence):
             raise TypeError("Processes must be a list or tuple.")
-
+    
         processes = list(processes)
 
         # Validate individual process objects.
